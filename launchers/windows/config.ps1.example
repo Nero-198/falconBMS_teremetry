@@ -1,0 +1,24 @@
+$FalconTelemetry = @{
+    Python          = "python"
+    HubUdpBind      = "127.0.0.1"
+    HubUdpPort      = 16600
+    HubHttpBind     = "127.0.0.1"
+    HubHttpPort     = 8767
+    HubHistorySec   = 120
+    HubMaxKeys      = 10000
+    HubOut          = ""
+    BridgeHost      = "127.0.0.1"
+    BridgePort      = 16600
+    BridgeHz        = 20.0
+    BridgeAreaName  = "FalconSharedMemoryArea"
+    BridgeAircraft  = "FALCON_BMS"
+    BridgeInvertZ   = $false
+    BridgeNoRaw     = $false
+    BridgePrintJson = $false
+    MockHost        = "127.0.0.1"
+    MockPort        = 16600
+    MockHz          = 20.0
+    MockAircraft    = "F-16CM-50"
+    MockPrintJson   = $false
+}
+

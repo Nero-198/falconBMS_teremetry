@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Falcon BMS Browser Telemetry</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <header>
+    <h1>Falcon BMS Browser Telemetry</h1>
+    <p id="statusLine">接続待機中...</p>
+  </header>
+
+  <main>
+    <section class="panel cards">
+      <div class="card"><span class="k">Packets</span><strong id="packets">-</strong></div>
+      <div class="card"><span class="k">Bytes</span><strong id="bytes">-</strong></div>
+      <div class="card"><span class="k">Uptime</span><strong id="uptime">-</strong></div>
+      <div class="card"><span class="k">Last RX</span><strong id="lastRx">-</strong></div>
+      <div class="card"><span class="k">Source</span><strong id="lastSource">-</strong></div>
+      <div class="card"><span class="k">Kind</span><strong id="lastKind">-</strong></div>
+    </section>
+
+    <section class="panel">
+      <h2>Flight Metrics</h2>
+      <div class="metrics-grid" id="metricsGrid"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Trend</h2>
+      <canvas id="trend" width="1080" height="280"></canvas>
+    </section>
+
+    <section class="panel split">
+      <div>
+        <h2>Kinds</h2>
+        <pre id="kinds">-</pre>
+      </div>
+      <div>
+        <h2>Latest Preview</h2>
+        <pre id="preview">-</pre>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Key Explorer</h2>
+      <div class="controls">
+        <input id="query" type="text" placeholder="キー/値を検索 (例: rwr, DED, fuel, lightBits)" />
+        <button id="reloadBtn" type="button">Refresh</button>
+      </div>
+      <div class="hint" id="keyHint">-</div>
+      <div class="keys-columns" id="keysColumns"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Recent Packets</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Kind</th>
+            <th>Bytes</th>
+            <th>Source</th>
+            <th>Preview</th>
+          </tr>
+        </thead>
+        <tbody id="recentBody"></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>Last Payload</h2>
+      <pre id="lastPayload">-</pre>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
